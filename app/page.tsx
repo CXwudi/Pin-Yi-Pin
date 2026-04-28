@@ -63,8 +63,8 @@ export default function Home() {
     setIsGenerating(true);
     
     try {
-      // Use the width of the first image as the target width for all
-      const targetWidth = queue[0].width;
+      // Use the maximum width among all images as the target width
+      const targetWidth = Math.max(...queue.map(img => img.width));
       
       // Calculate total height needed
       let totalHeight = 0;
